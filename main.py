@@ -31,6 +31,8 @@ def main():
         written = f.read()
     if written != data:
         raise SystemExit("gate: written bytes do not match the chosen line")
+    # Gate says UTF-8 text: prove the written bytes decode cleanly.
+    written.decode("utf-8")
     print("sha256:", hashlib.sha256(written).hexdigest())
     print("chars:", len(LINE))
 
